@@ -12,7 +12,11 @@ import {
   TrendingUp,
   ChevronRight
 } from 'lucide-react-native';
-import { UserProfile, Activity } from '../types';
+import { UserProfile, Activity, Screen } from '../types';
+
+interface ProfileScreenProps {
+  onNavigate: (screen: Screen) => void;
+}
 
 // Sample user data
 const userData: UserProfile = {
@@ -73,7 +77,7 @@ const recentActivity: Activity[] = [
   },
 ];
 
-export const ProfileScreen: React.FC = () => {
+export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
   const getActivityIcon = (type: string) => {
     switch (type) {
       case 'skill': return BookOpen;
@@ -169,8 +173,11 @@ export const ProfileScreen: React.FC = () => {
             <Text style={styles.creditsInfo}>
               Earn credits by teaching skills. Use them to learn from others!
             </Text>
-            <TouchableOpacity style={styles.creditsButton}>
-              <Text style={styles.creditsButtonText}>View Transaction History</Text>
+            <TouchableOpacity 
+              style={styles.creditsButton}
+              onPress={() => onNavigate('Credits')}
+            >
+              <Text style={styles.creditsButtonText}>Learn About Credits</Text>
               <ChevronRight color="#3B82F6" size={16} />
             </TouchableOpacity>
           </View>
@@ -222,7 +229,7 @@ export const ProfileScreen: React.FC = () => {
                   </View>
                   {activity.credits !== 0 && (
                     <View style={[
-                      styles.creditsChange,
+                      styles.creditsChangeContainer,
                       activity.credits > 0 ? styles.creditsPositive : styles.creditsNegative
                     ]}>
                       <Coffee 
@@ -252,6 +259,16 @@ export const ProfileScreen: React.FC = () => {
                 <BookOpen color="#3B82F6" size={20} />
               </View>
               <Text style={styles.actionText}>My Sessions</Text>
+              <ChevronRight color="#9CA3AF" size={20} />
+            </TouchableOpacity>
+            <TouchableOpacity 
+              style={styles.actionItem}
+              onPress={() => onNavigate('TrustScore')}
+            >
+              <View style={styles.actionIcon}>
+                <Award color="#3B82F6" size={20} />
+              </View>
+              <Text style={styles.actionText}>Trust Score</Text>
               <ChevronRight color="#9CA3AF" size={20} />
             </TouchableOpacity>
             <TouchableOpacity style={styles.actionItem}>
@@ -543,23 +560,19 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#9CA3AF',
   },
-  creditsPositive: {
+  creditsChangeContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#ECFDF5',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 12,
   },
+  creditsPositive: {
+    backgroundColor: '#ECFDF5',
+  },
   creditsNegative: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
     backgroundColor: '#FEF2F2',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 12,
   },
   creditsChangeText: {
     fontSize: 12,

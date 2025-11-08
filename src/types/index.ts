@@ -1,4 +1,4 @@
-export type Screen = 'Home' | 'SkillExchange' | 'Mentorship' | 'Events' | 'Profile';
+export type Screen = 'Home' | 'SkillExchange' | 'Mentorship' | 'Forum' | 'Events' |'Credits' | 'TrustScore' | 'Profile';
 
 export type SkillCategory = 'Tech' | 'Career' | 'Academics' | 'Soft Skills';
 
@@ -74,3 +74,30 @@ export interface Activity {
   date: string;
   credits: number;
 }
+
+export interface ForumPost {
+  id: number;
+  title: string;
+  author: string;
+  avatar: string;
+  category: ForumCategory;
+  upvotes: number;
+  comments: number;
+  time: string;
+  content: string;
+  fullContent: string;
+  tags: string[];
+  isPinned: boolean;
+}
+
+export interface ForumComment {
+  id: number;
+  author: string;
+  avatar: string;
+  content: string;
+  upvotes: number;
+  time: string;
+  replies: ForumComment[];
+}
+
+export type ForumCategory = 'Career Advice' | 'Upskilling' | 'Academics';

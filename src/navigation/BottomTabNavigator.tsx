@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { Coffee, BookOpen, Users, Calendar, User } from 'lucide-react-native';
+import { Coffee, BookOpen, Users, MessageCircle, Calendar, User } from 'lucide-react-native';
 import { Screen, NavTab } from '../types';
 
 interface BottomNavProps {
@@ -13,7 +13,7 @@ export const BottomTabNavigator: React.FC<BottomNavProps> = ({ currentScreen, on
     { id: 'Home', icon: Coffee, label: 'Home' },
     { id: 'SkillExchange', icon: BookOpen, label: 'Exchange' },
     { id: 'Mentorship', icon: Users, label: 'Mentorship' },
-    { id: 'Events', icon: Calendar, label: 'Events' },
+    { id: 'Forum', icon: MessageCircle, label: 'Forum' },
     { id: 'Profile', icon: User, label: 'Profile' },
   ];
 
@@ -63,17 +63,17 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
     alignItems: 'center',
     paddingVertical: 8,
-    paddingBottom: 20, // Account for bottom safe area
+    paddingBottom: 20,
   },
   tab: {
     flexDirection: 'column',
     alignItems: 'center',
     gap: 4,
-    paddingHorizontal: 12,
+    paddingHorizontal: 8,
     paddingVertical: 8,
   },
   label: {
-    fontSize: 12,
+    fontSize: 11,
   },
   labelActive: {
     color: '#3B82F6',

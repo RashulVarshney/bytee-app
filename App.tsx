@@ -7,16 +7,13 @@ import { SkillExchangeScreen } from './src/screens/SkillExchangeScreen';
 import { MentorshipScreen } from './src/screens/MentorshipScreen';
 import { EventsScreen } from './src/screens/EventsScreen';
 import { ProfileScreen } from './src/screens/ProfileScreen';
-import { SignInScreen } from './src/screens/auth/SignInScreen';
+import { ForumScreen } from './src/screens/ForumScreen';
+import { CreditsScreen } from './src/screens/CreditsScreen';
+import { TrustScoreScreen } from './src/screens/TrustScoreScreen';
 import { Screen } from './src/types';
 
 const App = () => {
   const [currentScreen, setCurrentScreen] = useState<Screen>('Home');
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-
-  const handleSignIn = () => {
-    setIsAuthenticated(true);
-  };
 
   const renderScreen = () => {
     switch (currentScreen) {
@@ -26,24 +23,20 @@ const App = () => {
         return <SkillExchangeScreen />;
       case 'Mentorship':
         return <MentorshipScreen />;
+      case 'Forum':
+        return <ForumScreen />;
       case 'Events':
         return <EventsScreen />;
       case 'Profile':
-        return <ProfileScreen />;
+        return <ProfileScreen onNavigate={setCurrentScreen} />;
+      case 'Credits':
+        return <CreditsScreen onNavigate={setCurrentScreen} />;
+      case 'TrustScore':
+        return <TrustScoreScreen onNavigate={setCurrentScreen} />;
       default:
         return <HomeScreen onNavigate={setCurrentScreen} />;
     }
   };
-
-  // Show sign in screen if not authenticated
-  if (!isAuthenticated) {
-    return (
-      <SafeAreaView style={styles.container}>
-        <StatusBar barStyle="dark-content" />
-        <SignInScreen onSignIn={handleSignIn} />
-      </SafeAreaView>
-    );
-  }
 
   return (
     <SafeAreaView style={styles.container}>
