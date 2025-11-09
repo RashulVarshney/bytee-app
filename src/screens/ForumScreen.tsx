@@ -14,7 +14,7 @@ import {
 } from 'lucide-react-native';
 import { ForumPost, ForumCategory } from '../types';
 
-// Sample data
+
 const mockPosts: ForumPost[] = [
   {
     id: 1,
@@ -97,10 +97,10 @@ const trendingTopics = [
 ];
 
 interface ForumScreenProps {
-  onNavigate?: (screen: any) => void;
+  onNavigate: (screen: Screen) => void;
 }
 
-export const ForumScreen: React.FC<ForumScreenProps> = () => {
+export const ForumScreen: React.FC<ForumScreenProps> = ({ onNavigate }) => {
   const [posts, setPosts] = useState(mockPosts);
   const [selectedCategory, setSelectedCategory] = useState<ForumCategory | 'all'>('all');
   const [selectedPost, setSelectedPost] = useState<ForumPost | null>(null);
@@ -293,7 +293,10 @@ export const ForumScreen: React.FC<ForumScreenProps> = () => {
       </ScrollView>
 
       {/* FAB */}
-      <TouchableOpacity style={styles.fab}>
+      <TouchableOpacity 
+        style={styles.fab}
+        onPress={() => onNavigate('Placeholder')}
+      >
         <Plus color="#FFFFFF" size={24} />
       </TouchableOpacity>
     </View>

@@ -1,17 +1,33 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { Coffee } from 'lucide-react-native';
+import { Coffee, User } from 'lucide-react-native';
 
-export const NavBar = () => (
+interface NavBarProps {
+  isAuthenticated?: boolean;
+  onSignIn?: () => void;
+  onSignOut?: () => void;
+}
+
+export const NavBar: React.FC<NavBarProps> = ({ 
+  isAuthenticated = false, 
+  onSignIn, 
+  onSignOut 
+}) => (
   <View style={styles.container}>
     <View style={styles.content}>
       <View style={styles.logoContainer}>
         <Coffee color="#F97316" size={24} />
         <Text style={styles.logoText}>bytee</Text>
       </View>
-      <TouchableOpacity style={styles.signInButton}>
-        <Text style={styles.signInText}>Sign In</Text>
-      </TouchableOpacity>
+      {isAuthenticated ? (
+        <View style={styles.profileIconContainer}>
+          <User color="#3B82F6" size={24} />
+        </View>
+      ) : (
+        <TouchableOpacity style={styles.signInButton} onPress={onSignIn}>
+          <Text style={styles.signInText}>Sign In</Text>
+        </TouchableOpacity>
+      )}
     </View>
   </View>
 );
@@ -33,7 +49,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 12,
-    paddingTop: 48, // Account for status bar
+    paddingTop: 48,
   },
   logoContainer: {
     flexDirection: 'row',
@@ -55,5 +71,13 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 14,
     fontWeight: '500',
+  },
+  profileIconContainer: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: '#EFF6FF',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });

@@ -1,4 +1,4 @@
-export type Screen = 'Home' | 'SkillExchange' | 'Mentorship' | 'Forum' | 'Events' |'Credits' | 'TrustScore' | 'Profile';
+export type Screen = 'Home' | 'SkillExchange' | 'Mentorship' | 'Forum' | 'Events' |'Credits' | 'TrustScore' | 'Profile' | 'AnonymousQ&A';
 
 export type SkillCategory = 'Tech' | 'Career' | 'Academics' | 'Soft Skills';
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, ScrollView, StyleSheet } from 'react-native';
-import { Coffee, BookOpen, Users, Calendar } from 'lucide-react-native';
+import { Coffee, BookOpen, Users, Calendar, ShieldQuestion } from 'lucide-react-native';
 import { Button } from '../components/common/Button';
 import { SkillCard } from '../components/skills/SkillCard';
 import { QuickAccessCard } from '../components/common/QuickAccessCard';
@@ -100,6 +100,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate }) => {
             title="Find a Mentor"
             subtitle="Connect with seniors"
             onPress={() => onNavigate('Mentorship')}
+          />
+          <QuickAccessCard
+            icon={ShieldQuestion}
+            iconBgColor="#FFF7ED"
+            iconColor="#F97316"
+            title="Anonymous Q&A"
+            subtitle="Ask questions safely"
+            onPress={() => onNavigate('AnonymousQ&A')}
           />
           <QuickAccessCard
             icon={Calendar}

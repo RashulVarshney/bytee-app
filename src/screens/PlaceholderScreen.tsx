@@ -2,10 +2,10 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 
 interface PlaceholderScreenProps {
-  title: string;
+  title?: string;
 }
 
-export const PlaceholderScreen: React.FC<PlaceholderScreenProps> = ({ title }) => (
+export const PlaceholderScreen: React.FC<PlaceholderScreenProps> = ({ title = "Coming Soon" }) => (
   <View style={styles.container}>
     <View style={styles.content}>
       <Text style={styles.emoji}>🚧</Text>
